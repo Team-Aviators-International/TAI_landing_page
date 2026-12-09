@@ -150,7 +150,7 @@ export const ActOneSection: React.FC<ActOneSectionProps> = ({
         </p>
 
         {/* Soft Rounded Action Buttons */}
-        <div className="tai-hero-sub mt-7 sm:mt-9 flex w-full max-w-xs sm:max-w-none flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-center gap-3 sm:gap-3.5">
+        <div className="tai-hero-sub mt-7 sm:mt-9 flex max-sm:w-full max-sm:max-w-xs flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-center gap-3 sm:gap-3.5">
           <button
             type="button"
             onClick={() => onNavigate(0.22)}
@@ -171,7 +171,7 @@ export const ActOneSection: React.FC<ActOneSectionProps> = ({
         </div>
 
         {/* Bottom Scroll Cue */}
-        <div className="tai-hero-sub absolute bottom-[max(1.75rem,calc(env(safe-area-inset-bottom)+1.25rem))] sm:bottom-7 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1.5 text-xs font-medium text-[#7C757A]">
+        <div className="tai-hero-sub absolute max-sm:bottom-[max(1.75rem,calc(env(safe-area-inset-bottom)+1.25rem))] sm:bottom-7 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1.5 text-xs font-medium text-[#7C757A]">
           <span>Scroll to launch</span>
           <div className="h-5 w-[1.5px] rounded-full bg-gradient-to-b from-[#1F2430]/35 to-transparent" />
         </div>

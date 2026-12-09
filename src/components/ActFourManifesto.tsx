@@ -392,7 +392,7 @@ export const ActFourManifesto: React.FC<ActFourManifestoProps> = ({
       </div>
 
       {/* Bottom Horizontal Progress Indicator */}
-      <div className="pointer-events-none fixed bottom-0 inset-x-0 z-20 flex items-center justify-between px-4 pt-6 pb-[max(0.85rem,env(safe-area-inset-bottom))] bg-gradient-to-t from-[#12141B] via-[#12141B]/90 to-transparent sm:bottom-4 sm:inset-x-8 sm:p-0 sm:bg-none font-sans text-xs text-[#7B8090]">
+      <div className="pointer-events-none fixed z-20 flex items-center justify-between max-sm:bottom-0 max-sm:inset-x-0 max-sm:px-4 max-sm:pt-6 max-sm:pb-[max(0.85rem,env(safe-area-inset-bottom))] max-sm:bg-gradient-to-t max-sm:from-[#12141B] max-sm:via-[#12141B]/90 max-sm:to-transparent sm:bottom-4 sm:inset-x-8 font-sans text-xs text-[#7B8090]">
         <span>VIT Chennai · 2017–2026</span>
         <div className="hidden sm:block h-[2px] w-48 rounded-full bg-white/15 overflow-hidden">
           <div

@@ -130,7 +130,7 @@ export const ActThreeDroneLab: React.FC<ActThreeDroneLabProps> = ({
         const spec = DRONE_STAGES[0];
         return (
           <div
-            className="pointer-events-none absolute bottom-[max(1.75rem,calc(env(safe-area-inset-bottom)+1.25rem))] sm:bottom-12 left-4 right-4 sm:left-12 sm:right-6 z-10 max-w-md transition-transform duration-300"
+            className="pointer-events-none absolute max-sm:bottom-[max(1.75rem,calc(env(safe-area-inset-bottom)+1.25rem))] max-sm:left-4 max-sm:right-4 sm:bottom-12 sm:left-12 sm:right-6 z-10 max-w-md transition-transform duration-300"
             style={{
               opacity: op3A,
               transform: `translate3d(0, ${(1 - op3A) * 24}px, 0)`,
@@ -155,7 +155,7 @@ export const ActThreeDroneLab: React.FC<ActThreeDroneLabProps> = ({
         return (
           <div
             key={spec.id}
-            className="pointer-events-none absolute inset-x-4 bottom-[max(1.25rem,calc(env(safe-area-inset-bottom)+0.75rem))] md:inset-y-0 md:inset-x-auto md:left-12 md:bottom-auto z-10 flex items-end md:items-center md:max-w-md md:pr-4"
+            className="pointer-events-none absolute max-md:inset-x-4 max-md:bottom-[max(1.25rem,calc(env(safe-area-inset-bottom)+0.75rem))] md:inset-y-0 md:left-12 z-10 flex items-end md:items-center md:max-w-md md:pr-4"
             style={{
               opacity: op,
               transform: `translate3d(0, ${(1 - op) * 20}px, 0)`,
@@ -192,7 +192,7 @@ export const ActThreeDroneLab: React.FC<ActThreeDroneLabProps> = ({
         const spec = DRONE_STAGES[4];
         return (
           <div
-            className="absolute inset-x-0 bottom-[max(1.5rem,calc(env(safe-area-inset-bottom)+1rem))] sm:bottom-12 z-10 flex flex-col items-center justify-center px-4 sm:px-6 text-center"
+            className="absolute inset-x-0 max-sm:bottom-[max(1.5rem,calc(env(safe-area-inset-bottom)+1rem))] sm:bottom-12 z-10 flex flex-col items-center justify-center px-4 sm:px-6 text-center"
             style={{
               opacity: op3E,
               transform: `translate3d(0, ${(1 - op3E) * 24}px, 0)`,
@@ -205,7 +205,7 @@ export const ActThreeDroneLab: React.FC<ActThreeDroneLabProps> = ({
             <p className="mt-1.5 sm:mt-2 max-w-lg font-sans text-[13px] sm:text-[15px] leading-[1.55] sm:leading-[1.6] text-[#9CA3AF]">
               {spec.subtitle}
             </p>
-            <div className="mt-4 sm:mt-5 flex w-full max-w-xs sm:max-w-none flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-center gap-2.5 sm:gap-3">
+            <div className="mt-4 sm:mt-5 flex max-sm:w-full max-sm:max-w-xs flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-center gap-2.5 sm:gap-3">
               <button
                 type="button"
                 onClick={onReplayAssembly}
