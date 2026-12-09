@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { assetUrl } from '../utils/assetUrl';
 
 interface TaiLogoSvgProps {
   className?: string;
@@ -69,7 +70,7 @@ export const TaiLogoMark: React.FC<TaiLogoMarkProps> = ({
 
   return (
     <img
-      src="/images/tai-logo.png"
+      src={assetUrl('images/tai-logo.png')}
       alt="Team Aviators International"
       onError={() => setImgFailed(true)}
       className={`${className} object-contain transition-all duration-300 ${

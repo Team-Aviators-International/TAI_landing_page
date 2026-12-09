@@ -3,6 +3,9 @@ import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { Environment, Lightformer, useGLTF } from '@react-three/drei';
 import * as THREE from 'three';
 import { Scene3DErrorBoundary } from './Scene3DErrorBoundary';
+import { assetUrl } from '../utils/assetUrl';
+
+const DRONE_MODEL_URL = assetUrl('models/tai-drone.glb');
 
 export interface DroneScrollState {
   scroll: number;
@@ -157,7 +160,7 @@ const DroneGLBModel: React.FC<{
   explodeRef: React.MutableRefObject<number>;
   scanRef: React.MutableRefObject<number>;
 }> = ({ explodeRef, scanRef }) => {
-  const gltf = useGLTF('/models/tai-drone.glb');
+  const gltf = useGLTF(DRONE_MODEL_URL);
 
   const { assembledRoot, parts } = useMemo(() => {
     const root = new THREE.Group();
@@ -905,4 +908,4 @@ export const TaiDrone3DScene: React.FC<{
   );
 };
 
-useGLTF.preload('/models/tai-drone.glb');
+useGLTF.preload(DRONE_MODEL_URL);

@@ -3,6 +3,9 @@ import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { Environment, Lightformer, useGLTF } from '@react-three/drei';
 import * as THREE from 'three';
 import { Scene3DErrorBoundary } from './Scene3DErrorBoundary';
+import { assetUrl } from '../utils/assetUrl';
+
+const LOGO_MODEL_URL = assetUrl('models/tai-logo.glb');
 
 export interface PortalScrollState {
   scroll: number;
@@ -231,7 +234,7 @@ const StratosphereStarfield: React.FC<{
  * Loads /models/tai-logo.glb with shared dynamic material for obsidian -> white shift.
  */
 const TaiLogoGLB: React.FC<{ material: THREE.MeshStandardMaterial }> = ({ material }) => {
-  const gltf = useGLTF('/models/tai-logo.glb');
+  const gltf = useGLTF(LOGO_MODEL_URL);
 
   const cloned = useMemo(() => {
     const root = gltf.scene.clone(true);
@@ -501,4 +504,4 @@ export const TaiLogo3DScene: React.FC<{
   );
 };
 
-useGLTF.preload('/models/tai-logo.glb');
+useGLTF.preload(LOGO_MODEL_URL);
