@@ -4,6 +4,7 @@ import { Environment, Lightformer, useGLTF } from '@react-three/drei';
 import * as THREE from 'three';
 import { Scene3DErrorBoundary } from './Scene3DErrorBoundary';
 import { assetUrl } from '../utils/assetUrl';
+import { useViewportSize } from '../utils/useViewportSize';
 
 const DRONE_MODEL_URL = assetUrl('models/tai-drone.glb');
 
@@ -744,6 +745,34 @@ function getTargetPose(scroll: number): StagePose {
   return lerpPose(pose3DExploded, pose3E, smoothRange(s, 0.71, 0.742));
 }
 
+/**
+ * Adapts desktop stage poses for portrait phone viewports (aspect < 1) so the drone
+ * never clips off horizontal edges or collides with bottom-pinned mobile cards/buttons.
+ */
+function applyPortraitFraming(pose: StagePose, aspect: number): StagePose {
+  if (aspect >= 1) return pose;
+
+  const zDist = Math.max(0.5, pose.camPos[2] - pose.lookAt[2]);
+  const wideFactor = THREE.MathUtils.clamp(1.05 / Math.max(aspect, 0.4), 1.0, 2.28);
+  const closeupBlend = THREE.MathUtils.clamp((zDist - 2.2) / 2.0, 0, 1);
+  const scaleZ = THREE.MathUtils.lerp(1.52, wideFactor, closeupBlend);
+  const newZDist = zDist * scaleZ;
+
+  // Keep relative camera angle subtle while centering drone X and lifting into upper half
+  const relCamX = (pose.camPos[0] - pose.lookAt[0]) * 0.25;
+  const relCamY = pose.camPos[1] - pose.lookAt[1];
+
+  const lookY = pose.lookAt[1] - newZDist * 0.145;
+  const camY = lookY + relCamY - newZDist * 0.03;
+
+  return {
+    ...pose,
+    dronePos: [0, pose.dronePos[1], pose.dronePos[2]],
+    lookAt: [0, lookY, pose.lookAt[2]],
+    camPos: [relCamX, camY, pose.lookAt[2] + newZDist],
+  };
+}
+
 const DroneRig: React.FC<{ scrollRef: React.MutableRefObject<DroneScrollState> }> = ({
   scrollRef,
 }) => {
@@ -751,12 +780,13 @@ const DroneRig: React.FC<{ scrollRef: React.MutableRefObject<DroneScrollState> }
   const explodeRef = useRef(0);
   const scanRef = useRef(0);
   const lookTargetRef = useRef(new THREE.Vector3(0, 0.14, 0));
-  const { camera } = useThree();
+  const { camera, size } = useThree();
 
   useFrame((state, delta) => {
     const dt = Math.min(delta, 0.05);
     const { scroll, mouseX, mouseY } = scrollRef.current;
-    const target = getTargetPose(scroll);
+    const aspect = size.width / Math.max(1, size.height);
+    const target = applyPortraitFraming(getTargetPose(scroll), aspect);
 
     // Damped explode and terrain-scan channels
     explodeRef.current = THREE.MathUtils.damp(explodeRef.current, target.explode, 6.5, dt);
@@ -891,9 +921,12 @@ const DroneRig: React.FC<{ scrollRef: React.MutableRefObject<DroneScrollState> }
 export const TaiDrone3DScene: React.FC<{
   scrollRef: React.MutableRefObject<DroneScrollState>;
 }> = ({ scrollRef }) => {
+  const { width } = useViewportSize();
+  const isCompact = width < 768;
+
   return (
     <Canvas
-      dpr={[1, 2]}
+      dpr={isCompact ? [1, 1.5] : [1, 2]}
       camera={{ fov: 38, near: 0.05, far: 100, position: [0, 0.36, 5.25] }}
       gl={{
         alpha: true,

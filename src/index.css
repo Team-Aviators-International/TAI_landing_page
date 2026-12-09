@@ -13,11 +13,13 @@
     font-family: var(--font-sans);
     scroll-behavior: auto;
     overscroll-behavior-y: none;
+    -webkit-text-size-adjust: 100%;
   }
 
   body {
     margin: 0;
     overflow-x: hidden;
+    touch-action: pan-y;
     background-color: #f1ecea;
     color: #1f2430;
     line-height: 1.6;
@@ -44,6 +46,16 @@
 .custom-scrollbar::-webkit-scrollbar-thumb {
   background: rgba(255, 255, 255, 0.16);
   border-radius: 9999px;
+}
+
+.max-h-modal {
+  max-height: 90vh;
+  max-height: 90dvh;
+}
+
+.min-h-manifesto-mobile {
+  min-height: calc(100vh - 9rem);
+  min-height: calc(100dvh - 9rem);
 }
 
 @keyframes streamlineFlow {

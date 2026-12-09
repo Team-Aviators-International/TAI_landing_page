@@ -4,6 +4,7 @@ import { Environment, Lightformer, useGLTF } from '@react-three/drei';
 import * as THREE from 'three';
 import { Scene3DErrorBoundary } from './Scene3DErrorBoundary';
 import { assetUrl } from '../utils/assetUrl';
+import { useViewportSize } from '../utils/useViewportSize';
 
 const LOGO_MODEL_URL = assetUrl('models/tai-logo.glb');
 
@@ -334,7 +335,7 @@ const PortalRig: React.FC<{ scrollRef: React.MutableRefObject<PortalScrollState>
   const logoGroupRef = useRef<THREE.Group>(null);
   const envSphereMatRef = useRef<THREE.MeshBasicMaterial>(null);
   const rimLightRef = useRef<THREE.PointLight>(null);
-  const { camera } = useThree();
+  const { camera, size } = useThree();
   const targetLook = useRef(new THREE.Vector3(0, 0, 0));
 
   const dynamicLogoMaterial = useMemo(
@@ -415,9 +416,14 @@ const PortalRig: React.FC<{ scrollRef: React.MutableRefObject<PortalScrollState>
       logoGroupRef.current.scale.setScalar(s);
     }
 
+    const aspect = size.width / Math.max(1, size.height);
+    const portraitDistScale =
+      aspect < 1 ? 1 / THREE.MathUtils.clamp(aspect * 1.04, 0.4, 1) : 1;
+    const baseCamZ = 7.2 * portraitDistScale;
+
     const camX = THREE.MathUtils.lerp(0, -0.18, zoomT);
     const camY = THREE.MathUtils.lerp(0, 0.04, zoomT);
-    const camZ = THREE.MathUtils.lerp(7.2, -2.7, zoomT);
+    const camZ = THREE.MathUtils.lerp(baseCamZ, -2.7, zoomT);
 
     camera.position.x = THREE.MathUtils.damp(camera.position.x, camX, 8, dt);
     camera.position.y = THREE.MathUtils.damp(camera.position.y, camY, 8, dt);
@@ -487,9 +493,12 @@ const PortalRig: React.FC<{ scrollRef: React.MutableRefObject<PortalScrollState>
 export const TaiLogo3DScene: React.FC<{
   scrollRef: React.MutableRefObject<PortalScrollState>;
 }> = ({ scrollRef }) => {
+  const { width } = useViewportSize();
+  const isCompact = width < 768;
+
   return (
     <Canvas
-      dpr={[1, 2]}
+      dpr={isCompact ? [1, 1.5] : [1, 2]}
       camera={{ fov: 38, near: 0.05, far: 80, position: [0, 0, 7.2] }}
       gl={{
         alpha: true,

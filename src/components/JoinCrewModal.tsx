@@ -88,7 +88,7 @@ export const JoinCrewModal: React.FC<JoinCrewModalProps> = ({ open, onClose }) =
       aria-label="Join Team Aviators International"
     >
       <div
-        className="relative w-full max-w-2xl overflow-hidden rounded-3xl border border-white/[0.08] bg-[#131620] text-[#F5F5F7] shadow-[0_30px_70px_rgba(0,0,0,0.85)] max-h-[90vh] flex flex-col"
+        className="relative w-full max-w-2xl overflow-hidden rounded-3xl border border-white/[0.08] bg-[#131620] text-[#F5F5F7] shadow-[0_30px_70px_rgba(0,0,0,0.85)] max-h-modal flex flex-col"
         style={{
           transform: isVisible ? 'scale(1) translateY(0)' : 'scale(0.94) translateY(16px)',
           opacity: isVisible ? 1 : 0,
@@ -97,7 +97,7 @@ export const JoinCrewModal: React.FC<JoinCrewModalProps> = ({ open, onClose }) =
         }}
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="p-6 md:p-8 overflow-y-auto custom-scrollbar">
+        <div className="p-5 sm:p-6 md:p-8 overflow-y-auto overscroll-contain custom-scrollbar">
           <div className="flex items-start justify-between gap-4">
             <div>
               <h3 className="font-display text-2xl md:text-3xl font-semibold tracking-[-0.02em]">
@@ -208,7 +208,7 @@ export const JoinCrewModal: React.FC<JoinCrewModalProps> = ({ open, onClose }) =
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="Pilot or Engineer Name"
-                    className={`w-full rounded-xl px-3.5 py-2.5 font-sans text-sm text-white placeholder:text-[#6E7180] focus:outline-none focus:border-[#E5A93C]/50 ${NEU_INPUT}`}
+                    className={`w-full rounded-xl px-3.5 py-2.5 font-sans text-base sm:text-sm text-white placeholder:text-[#6E7180] focus:outline-none focus:border-[#E5A93C]/50 ${NEU_INPUT}`}
                   />
                 </div>
                 <div>
@@ -221,7 +221,7 @@ export const JoinCrewModal: React.FC<JoinCrewModalProps> = ({ open, onClose }) =
                     value={regNo}
                     onChange={(e) => setRegNo(e.target.value)}
                     placeholder="e.g. 25BLC1042"
-                    className={`w-full rounded-xl px-3.5 py-2.5 font-sans text-sm text-white placeholder:text-[#6E7180] focus:outline-none focus:border-[#E5A93C]/50 ${NEU_INPUT}`}
+                    className={`w-full rounded-xl px-3.5 py-2.5 font-sans text-base sm:text-sm text-white placeholder:text-[#6E7180] focus:outline-none focus:border-[#E5A93C]/50 ${NEU_INPUT}`}
                   />
                 </div>
               </div>
@@ -234,7 +234,7 @@ export const JoinCrewModal: React.FC<JoinCrewModalProps> = ({ open, onClose }) =
                   value={note}
                   onChange={(e) => setNote(e.target.value)}
                   placeholder="SolidWorks, PX4/ArduPilot, ROS, RC flight, composite layup, design or sponsorships..."
-                  className={`w-full rounded-xl px-3.5 py-2.5 font-sans text-sm text-white placeholder:text-[#6E7180] focus:outline-none focus:border-[#E5A93C]/50 ${NEU_INPUT}`}
+                  className={`w-full rounded-xl px-3.5 py-2.5 font-sans text-base sm:text-sm text-white placeholder:text-[#6E7180] focus:outline-none focus:border-[#E5A93C]/50 ${NEU_INPUT}`}
                 />
               </div>
               <div className="flex flex-wrap items-center justify-between gap-3 pt-2">

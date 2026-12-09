@@ -51,6 +51,8 @@ export function App() {
     smoothScrollRef.current = targetScrollRef.current;
 
     window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    window.visualViewport?.addEventListener('resize', onScroll);
     window.addEventListener('mousemove', onMouseMove, { passive: true });
 
     let rafId = 0;
@@ -75,6 +77,8 @@ export function App() {
     return () => {
       cancelAnimationFrame(rafId);
       window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      window.visualViewport?.removeEventListener('resize', onScroll);
       window.removeEventListener('mousemove', onMouseMove);
       if (autoSweepRef.current) cancelAnimationFrame(autoSweepRef.current);
     };

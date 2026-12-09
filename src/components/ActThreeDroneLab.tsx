@@ -84,6 +84,7 @@ export const ActThreeDroneLab: React.FC<ActThreeDroneLabProps> = ({
       style={{
         opacity: containerOpacity,
         pointerEvents: scrollProgress >= 0.455 && scrollProgress <= 0.755 ? 'auto' : 'none',
+        touchAction: 'pan-y',
       }}
     >
       {/* Layer 0: Calm, Low-Sensitivity WebGL2 DotGrid */}
@@ -111,7 +112,7 @@ export const ActThreeDroneLab: React.FC<ActThreeDroneLabProps> = ({
       </div>
 
       {/* Layer 1: Transparent Full-Screen 3D Studio Canvas */}
-      <div className="absolute inset-0 z-[1]" style={{ background: 'transparent' }}>
+      <div className="pointer-events-none absolute inset-0 z-[1]" style={{ background: 'transparent' }}>
         <TaiDrone3DScene scrollRef={droneScrollRef} />
       </div>
 
@@ -129,17 +130,17 @@ export const ActThreeDroneLab: React.FC<ActThreeDroneLabProps> = ({
         const spec = DRONE_STAGES[0];
         return (
           <div
-            className="pointer-events-none absolute bottom-12 left-6 sm:left-12 right-6 z-10 max-w-md transition-transform duration-300"
+            className="pointer-events-none absolute bottom-[max(1.75rem,calc(env(safe-area-inset-bottom)+1.25rem))] sm:bottom-12 left-4 right-4 sm:left-12 sm:right-6 z-10 max-w-md transition-transform duration-300"
             style={{
               opacity: op3A,
               transform: `translate3d(0, ${(1 - op3A) * 24}px, 0)`,
             }}
           >
-            <h2 className="font-display text-3xl sm:text-4xl lg:text-[44px] font-semibold leading-[1.1] tracking-[-0.02em] text-[#F5F5F7]">
+            <h2 className="font-display text-[26px] sm:text-4xl lg:text-[44px] font-semibold leading-[1.12] sm:leading-[1.1] tracking-[-0.02em] text-[#F5F5F7]">
               {spec.title}
             </h2>
             {spec.subtitle && (
-              <p className="mt-3 font-sans text-sm sm:text-[15px] leading-[1.6] text-[#9CA3AF]">
+              <p className="mt-2 sm:mt-3 font-sans text-[13px] sm:text-[15px] leading-[1.55] sm:leading-[1.6] text-[#9CA3AF]">
                 {spec.subtitle}
               </p>
             )}
@@ -154,28 +155,28 @@ export const ActThreeDroneLab: React.FC<ActThreeDroneLabProps> = ({
         return (
           <div
             key={spec.id}
-            className="pointer-events-none absolute inset-y-0 left-6 sm:left-12 z-10 flex items-center max-w-md pr-4"
+            className="pointer-events-none absolute inset-x-4 bottom-[max(1.25rem,calc(env(safe-area-inset-bottom)+0.75rem))] md:inset-y-0 md:inset-x-auto md:left-12 md:bottom-auto z-10 flex items-end md:items-center md:max-w-md md:pr-4"
             style={{
               opacity: op,
               transform: `translate3d(0, ${(1 - op) * 20}px, 0)`,
             }}
           >
-            <div className="w-full rounded-2xl border border-white/[0.12] bg-[#101114]/68 p-5 sm:p-6 backdrop-blur-md shadow-2xl">
-              <h2 className="font-display text-2xl sm:text-4xl font-semibold leading-[1.12] tracking-[-0.02em] text-[#F5F5F7]">
+            <div className="w-full rounded-2xl border border-white/[0.12] bg-[#101114]/[0.78] md:bg-[#101114]/[0.68] p-4 md:p-6 backdrop-blur-md shadow-2xl">
+              <h2 className="font-display text-xl sm:text-2xl md:text-4xl font-semibold leading-[1.15] md:leading-[1.12] tracking-[-0.02em] text-[#F5F5F7]">
                 {spec.title}
               </h2>
 
               {/* 2x3 Spec Grid with Soft Rounded Inner Cells */}
-              <div className="mt-5 grid grid-cols-2 gap-2.5">
+              <div className="mt-3 md:mt-5 grid grid-cols-2 gap-2 md:gap-2.5">
                 {spec.grid?.map((cell) => (
                   <div
                     key={cell.label}
-                    className="rounded-xl border border-white/[0.1] bg-white/[0.025] p-3"
+                    className="rounded-xl border border-white/[0.1] bg-white/[0.025] p-2.5 md:p-3"
                   >
-                    <div className="font-sans text-[11px] font-medium text-[#8E929B]">
+                    <div className="font-sans text-[10px] md:text-[11px] font-medium text-[#8E929B]">
                       {cell.label}
                     </div>
-                    <div className="mt-1 text-[#F5F5F7]">
+                    <div className="mt-0.5 md:mt-1 text-[#F5F5F7]">
                       <TelemetryValue value={cell.value} />
                     </div>
                   </div>
@@ -191,24 +192,24 @@ export const ActThreeDroneLab: React.FC<ActThreeDroneLabProps> = ({
         const spec = DRONE_STAGES[4];
         return (
           <div
-            className="absolute inset-x-0 bottom-10 sm:bottom-12 z-10 flex flex-col items-center justify-center px-6 text-center"
+            className="absolute inset-x-0 bottom-[max(1.5rem,calc(env(safe-area-inset-bottom)+1rem))] sm:bottom-12 z-10 flex flex-col items-center justify-center px-4 sm:px-6 text-center"
             style={{
               opacity: op3E,
               transform: `translate3d(0, ${(1 - op3E) * 24}px, 0)`,
               pointerEvents: op3E > 0.35 ? 'auto' : 'none',
             }}
           >
-            <h2 className="font-display text-3xl sm:text-5xl font-semibold tracking-[-0.02em] text-[#F5F5F7]">
+            <h2 className="font-display text-[26px] leading-tight sm:text-5xl font-semibold tracking-[-0.02em] text-[#F5F5F7]">
               {spec.title}
             </h2>
-            <p className="mt-2 max-w-lg font-sans text-sm sm:text-[15px] leading-[1.6] text-[#9CA3AF]">
+            <p className="mt-1.5 sm:mt-2 max-w-lg font-sans text-[13px] sm:text-[15px] leading-[1.55] sm:leading-[1.6] text-[#9CA3AF]">
               {spec.subtitle}
             </p>
-            <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
+            <div className="mt-4 sm:mt-5 flex w-full max-w-xs sm:max-w-none flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-center gap-2.5 sm:gap-3">
               <button
                 type="button"
                 onClick={onReplayAssembly}
-                className="inline-flex items-center gap-2 rounded-xl bg-[#F5F5F7] px-5 py-3 text-[13px] font-semibold text-[#101114] transition hover:bg-[#38BDF8]"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#F5F5F7] px-4 py-2.5 sm:px-5 sm:py-3 text-xs sm:text-[13px] font-semibold text-[#101114] transition hover:bg-[#38BDF8]"
               >
                 <RotateCcw className="w-4 h-4" />
                 <span>Replay Assembly</span>
@@ -216,7 +217,7 @@ export const ActThreeDroneLab: React.FC<ActThreeDroneLabProps> = ({
               <button
                 type="button"
                 onClick={() => onNavigate(0.215)}
-                className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/[0.05] px-5 py-3 text-[13px] font-semibold text-[#F5F5F7] backdrop-blur-md transition hover:border-white/35 hover:bg-white/10"
+                className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/[0.05] px-4 py-2.5 sm:px-5 sm:py-3 text-xs sm:text-[13px] font-semibold text-[#F5F5F7] backdrop-blur-md transition hover:border-white/35 hover:bg-white/10"
               >
                 <Trophy className="w-4 h-4 text-[#F59E0B]" />
                 <span>View Competition Record</span>

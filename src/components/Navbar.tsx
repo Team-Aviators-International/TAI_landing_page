@@ -20,26 +20,26 @@ export const Navbar: React.FC<NavbarProps> = ({
   onNavigate,
   onOpenJoin,
 }) => {
-  const isDark = scrollProgress >= 0.378;
+  const isDark = scrollProgress >= 0.358;
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 h-20 transition-colors duration-500 border-b ${
+      className={`fixed top-0 left-0 right-0 z-50 h-16 sm:h-20 transition-colors duration-500 border-b ${
         isDark
-          ? 'bg-[#101114]/78 text-[#F8FAFC] border-white/10'
-          : 'bg-[#F1ECEA]/82 text-[#1F2430] border-[#1F2430]/10'
+          ? 'bg-[#101114]/[0.82] text-[#F8FAFC] border-white/10'
+          : 'bg-[#F1ECEA]/[0.86] text-[#1F2430] border-[#1F2430]/10'
       }`}
       style={{ backdropFilter: 'blur(14px)', WebkitBackdropFilter: 'blur(14px)' }}
     >
-      <div className="mx-auto flex h-full max-w-[1440px] items-center justify-between px-4 sm:px-8">
+      <div className="mx-auto flex h-full max-w-[1440px] items-center justify-between gap-2 px-3.5 sm:px-8">
         {/* Left: TAI Winged-A Logo + Team Name */}
         <button
           type="button"
           onClick={() => onNavigate(0)}
-          className="flex items-center gap-3 text-left rounded-xl focus:outline-none"
+          className="flex min-w-0 items-center gap-2 sm:gap-3 text-left rounded-xl focus:outline-none"
         >
-          <TaiLogoMark className="h-7 w-auto" isDark={isDark} />
-          <span className="font-display text-[15px] sm:text-base font-semibold tracking-[-0.02em]">
+          <TaiLogoMark className="h-6 sm:h-7 w-auto shrink-0" isDark={isDark} />
+          <span className="truncate font-display text-[13px] sm:text-base font-semibold tracking-[-0.02em]">
             Team Aviators International
           </span>
         </button>
@@ -71,11 +71,11 @@ export const Navbar: React.FC<NavbarProps> = ({
         </nav>
 
         {/* Right: Rounded CTA */}
-        <div className="flex items-center">
+        <div className="flex shrink-0 items-center">
           <button
             type="button"
             onClick={onOpenJoin}
-            className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2.5 text-[13px] font-semibold transition-all duration-300 border ${
+            className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-2 sm:px-4 sm:py-2.5 text-xs sm:text-[13px] font-semibold transition-all duration-300 border ${
               isDark
                 ? 'bg-white/10 hover:bg-[#38BDF8] text-white hover:text-[#101114] border-white/15 hover:border-[#38BDF8]'
                 : 'bg-[#1F2430] hover:bg-[#11151E] text-[#F1ECEA] border-[#1F2430]/20'
@@ -83,7 +83,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             style={{ backdropFilter: 'blur(12px)', WebkitBackdropFilter: 'blur(12px)' }}
           >
             <span>Join Crew</span>
-            <ArrowUpRight className="w-4 h-4" />
+            <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
           </button>
         </div>
       </div>

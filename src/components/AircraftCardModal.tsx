@@ -80,7 +80,7 @@ export const AircraftCardModal: React.FC<AircraftCardModalProps> = ({
       aria-label={`${renderedCard.title} technical dossier`}
     >
       <div
-        className="relative w-full max-w-4xl overflow-hidden rounded-3xl border border-white/[0.08] bg-[#131620] text-[#F5F5F7] shadow-[0_30px_70px_rgba(0,0,0,0.85)] flex flex-col max-h-[90vh]"
+        className="relative w-full max-w-4xl overflow-hidden rounded-3xl border border-white/[0.08] bg-[#131620] text-[#F5F5F7] shadow-[0_30px_70px_rgba(0,0,0,0.85)] flex flex-col max-h-modal"
         style={{
           transform: isVisible ? 'scale(1) translateY(0)' : 'scale(0.94) translateY(16px)',
           opacity: isVisible ? 1 : 0,
@@ -90,7 +90,7 @@ export const AircraftCardModal: React.FC<AircraftCardModalProps> = ({
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top Landscape Media Banner */}
-        <div className="relative w-full h-[230px] sm:h-[290px] md:h-[320px] shrink-0 p-3 pb-0 bg-[#131620]">
+        <div className="relative w-full h-[195px] sm:h-[290px] md:h-[320px] shrink-0 p-2.5 sm:p-3 pb-0 bg-[#131620]">
           <div className="relative w-full h-full overflow-hidden rounded-2xl shadow-[inset_4px_4px_12px_#080a0e,inset_-3px_-3px_10px_rgba(36,41,60,0.35)] border border-white/[0.06] bg-[#0B0D12]">
             <CardMedia
               card={renderedCard}
@@ -123,7 +123,7 @@ export const AircraftCardModal: React.FC<AircraftCardModalProps> = ({
         </div>
 
         {/* Bottom Details & Engineering Spec Sheet */}
-        <div className="p-6 md:p-8 flex flex-col gap-5 overflow-y-auto custom-scrollbar">
+        <div className="p-4 sm:p-6 md:p-8 flex flex-col gap-4 sm:gap-5 overflow-y-auto overscroll-contain custom-scrollbar">
           <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-3">
             <div>
               <h3 className="font-display text-2xl md:text-3xl font-semibold tracking-[-0.02em] text-white">
@@ -177,22 +177,22 @@ export const AircraftCardModal: React.FC<AircraftCardModalProps> = ({
           </div>
 
           {/* Modal Card Pagination */}
-          <div className="pt-4 border-t border-white/[0.07] flex items-center justify-between">
+          <div className="pt-4 border-t border-white/[0.07] flex items-center justify-between gap-2">
             <button
               type="button"
               onClick={() => onSelectCard(prevCard)}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-[#161a24] px-3.5 py-2 border border-white/[0.04] shadow-[5px_5px_12px_#080a0e,-4px_-4px_10px_rgba(38,44,64,0.42)] font-sans text-xs font-medium text-[#9CA3AF] hover:text-white transition"
+              className="inline-flex max-w-[48%] items-center gap-1.5 rounded-xl bg-[#161a24] px-3 sm:px-3.5 py-2 border border-white/[0.04] shadow-[5px_5px_12px_#080a0e,-4px_-4px_10px_rgba(38,44,64,0.42)] font-sans text-xs font-medium text-[#9CA3AF] hover:text-white transition"
             >
-              <ChevronLeft className="w-4 h-4" />
-              <span>{prevCard.title}</span>
+              <ChevronLeft className="w-4 h-4 shrink-0" />
+              <span className="truncate">{prevCard.title}</span>
             </button>
             <button
               type="button"
               onClick={() => onSelectCard(nextCard)}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-[#161a24] px-3.5 py-2 border border-white/[0.04] shadow-[5px_5px_12px_#080a0e,-4px_-4px_10px_rgba(38,44,64,0.42)] font-sans text-xs font-medium text-[#9CA3AF] hover:text-white transition"
+              className="inline-flex max-w-[48%] items-center gap-1.5 rounded-xl bg-[#161a24] px-3 sm:px-3.5 py-2 border border-white/[0.04] shadow-[5px_5px_12px_#080a0e,-4px_-4px_10px_rgba(38,44,64,0.42)] font-sans text-xs font-medium text-[#9CA3AF] hover:text-white transition"
             >
-              <span>{nextCard.title}</span>
-              <ChevronRight className="w-4 h-4" />
+              <span className="truncate">{nextCard.title}</span>
+              <ChevronRight className="w-4 h-4 shrink-0" />
             </button>
           </div>
         </div>

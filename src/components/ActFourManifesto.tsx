@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, Award, ArrowUp, Sparkles } from 'lucide-react';
 import {
   ACHIEVEMENT_BADGES,
@@ -7,6 +7,7 @@ import {
 } from '../data/taiData';
 import { TaiLogoMark } from './TaiLogoSvg';
 import { DotGrid } from './DotGrid';
+import { useViewportSize } from '../utils/useViewportSize';
 
 interface ActFourManifestoProps {
   scrollProgress: number;
@@ -67,17 +68,36 @@ export const ActFourManifesto: React.FC<ActFourManifestoProps> = ({
   onNavigate,
   onOpenJoin,
 }) => {
-  const [viewportWidth, setViewportWidth] = useState(
-    typeof window !== 'undefined' ? window.innerWidth : 1280
-  );
+  const { width: viewportWidth, height: viewportHeight } = useViewportSize();
+  const isMobile = viewportWidth < 768;
+  const isActive = scrollProgress >= 0.752;
+
+  const sectionRef = useRef<HTMLElement>(null);
+  const mobileTrackRef = useRef<HTMLDivElement>(null);
+  const [mobileMaxTranslateY, setMobileMaxTranslateY] = useState(0);
 
   useEffect(() => {
-    const onResize = () => setViewportWidth(window.innerWidth);
-    window.addEventListener('resize', onResize);
-    return () => window.removeEventListener('resize', onResize);
-  }, []);
+    if (!isActive || !isMobile) {
+      setMobileMaxTranslateY(0);
+      return;
+    }
 
-  if (scrollProgress < 0.752) return null;
+    const measure = () => {
+      const track = mobileTrackRef.current;
+      const container = sectionRef.current;
+      if (!track || !container) return;
+      const overflow = Math.max(0, track.scrollHeight - container.clientHeight);
+      setMobileMaxTranslateY(overflow);
+    };
+
+    measure();
+    const ro = new ResizeObserver(measure);
+    if (mobileTrackRef.current) ro.observe(mobileTrackRef.current);
+    if (sectionRef.current) ro.observe(sectionRef.current);
+    return () => ro.disconnect();
+  }, [isActive, isMobile, viewportWidth, viewportHeight]);
+
+  if (!isActive) return null;
 
   const entryOpacity = smoothstep(0.755, 0.77, scrollProgress);
   const wordSweep = clamp01((scrollProgress - 0.765) / 0.055);
@@ -86,14 +106,17 @@ export const ActFourManifesto: React.FC<ActFourManifestoProps> = ({
   const trackWidth = Math.max(viewportWidth * 3.2, 3450);
   const maxTranslate = Math.max(0, trackWidth - viewportWidth);
   const translateX = -horizT * maxTranslate;
+  const translateY = -horizT * mobileMaxTranslateY;
 
   return (
     <section
+      ref={sectionRef}
       aria-label="Act IV: Horizontal Manifesto & Legacy Finale"
       className="fixed inset-0 z-20 overflow-hidden bg-[#12141B] text-[#F8FAFC]"
       style={{
         opacity: entryOpacity,
         pointerEvents: scrollProgress >= 0.765 ? 'auto' : 'none',
+        touchAction: 'pan-y',
       }}
     >
       {/* Layer 0: Calm, Low-Sensitivity WebGL2 DotGrid */}
@@ -120,23 +143,40 @@ export const ActFourManifesto: React.FC<ActFourManifestoProps> = ({
         />
       </div>
 
-      {/* Horizontal Scrolling Track */}
+      {/* Horizontal Scrolling Track (Desktop/Tablet) / Vertical Scrolling Track (Mobile) */}
       <div
-        className="relative z-10 flex h-full items-center pt-20 pb-10"
-        style={{
-          width: `${trackWidth}px`,
-          background: 'transparent',
-          transform: `translate3d(${translateX}px, 0, 0)`,
-          willChange: 'transform',
-        }}
+        ref={mobileTrackRef}
+        className={
+          isMobile
+            ? 'relative z-10 flex w-full flex-col gap-10 px-4 pt-20 pb-20'
+            : 'relative z-10 flex h-full items-center pt-20 pb-10'
+        }
+        style={
+          isMobile
+            ? {
+                background: 'transparent',
+                transform: `translate3d(0, ${translateY}px, 0)`,
+                willChange: 'transform',
+              }
+            : {
+                width: `${trackWidth}px`,
+                background: 'transparent',
+                transform: `translate3d(${translateX}px, 0, 0)`,
+                willChange: 'transform',
+              }
+        }
       >
         {/* PANEL 1: NEUMORPHIC MANIFESTO STATEMENT BOX */}
         <div
-          className="flex h-full w-[92vw] sm:w-[86vw] shrink-0 flex-col justify-center px-6 sm:px-14 lg:px-20"
+          className={
+            isMobile
+              ? 'flex min-h-manifesto-mobile w-full flex-col justify-center'
+              : 'flex h-full w-[92vw] sm:w-[86vw] shrink-0 flex-col justify-center px-6 sm:px-14 lg:px-20'
+          }
           style={{ background: 'transparent' }}
         >
-          <div className={`max-w-5xl rounded-3xl p-8 sm:p-12 ${NEU_RAISED}`}>
-            <p className="font-display text-3xl sm:text-5xl lg:text-[52px] font-medium leading-[1.2] tracking-[-0.02em]">
+          <div className={`max-w-5xl rounded-3xl p-6 sm:p-12 ${NEU_RAISED}`}>
+            <p className="font-display text-[26px] leading-[1.28] sm:text-5xl lg:text-[52px] font-medium sm:leading-[1.2] tracking-[-0.02em]">
               {MANIFESTO_WORDS.map((tok, idx) => {
                 const threshold = idx / MANIFESTO_WORDS.length;
                 const lit = wordSweep >= threshold - 0.08;
@@ -162,14 +202,20 @@ export const ActFourManifesto: React.FC<ActFourManifestoProps> = ({
         </div>
 
         {/* PANEL 2: POPPING NEUMORPHIC ACHIEVEMENT BOXES */}
-        <div className="flex h-full w-[94vw] sm:w-[900px] shrink-0 flex-col justify-center px-6 sm:px-14">
-          <h3 className="font-display text-3xl sm:text-4xl font-semibold tracking-[-0.02em] text-[#F8FAFC]">
+        <div
+          className={
+            isMobile
+              ? 'flex w-full flex-col justify-center'
+              : 'flex h-full w-[94vw] sm:w-[900px] shrink-0 flex-col justify-center px-6 sm:px-14'
+          }
+        >
+          <h3 className="font-display text-2xl sm:text-4xl font-semibold tracking-[-0.02em] text-[#F8FAFC]">
             National Podiums &amp; Design Honors
           </h3>
 
-          <div className="mt-7 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div className="mt-5 sm:mt-7 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-5">
             {ACHIEVEMENT_BADGES.map((badge, idx) => {
-              const popThreshold = 0.06 + idx * 0.042;
+              const popThreshold = isMobile ? 0.02 + idx * 0.025 : 0.06 + idx * 0.042;
               const popped = horizT >= popThreshold;
               const accentText =
                 badge.accent === 'gold'
@@ -213,29 +259,35 @@ export const ActFourManifesto: React.FC<ActFourManifestoProps> = ({
         </div>
 
         {/* PANEL 3: NEUMORPHIC SPONSORS & TECHNICAL PARTNERS */}
-        <div className="flex h-full w-[90vw] sm:w-[780px] shrink-0 flex-col justify-center px-6 sm:px-14">
-          <h3 className="font-display text-3xl sm:text-4xl font-semibold tracking-[-0.02em] text-[#F8FAFC]">
+        <div
+          className={
+            isMobile
+              ? 'flex w-full flex-col justify-center'
+              : 'flex h-full w-[90vw] sm:w-[780px] shrink-0 flex-col justify-center px-6 sm:px-14'
+          }
+        >
+          <h3 className="font-display text-2xl sm:text-4xl font-semibold tracking-[-0.02em] text-[#F8FAFC]">
             Backed by Aerospace &amp; Engineering Leaders
           </h3>
-          <p className="mt-2 max-w-xl font-sans text-sm leading-[1.6] text-[#9CA3AF]">
+          <p className="mt-2 max-w-xl font-sans text-[13px] sm:text-sm leading-[1.6] text-[#9CA3AF]">
             Every competition airframe from OREL to SAEDDC&apos;26 was engineered with CAD, CFD,
             laser-cutting, and propulsion partners across India and worldwide.
           </p>
 
-          <div className={`mt-7 rounded-2xl p-5 ${NEU_RAISED}`}>
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3.5">
+          <div className={`mt-5 sm:mt-7 rounded-2xl p-3.5 sm:p-5 ${NEU_RAISED}`}>
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3.5">
               {SPONSORS.map((sp) => (
                 <div
                   key={sp.name}
-                  className={`rounded-xl p-4 transition-all duration-300 hover:brightness-110 ${NEU_WELL}`}
+                  className={`rounded-xl p-3 sm:p-4 transition-all duration-300 hover:brightness-110 ${NEU_WELL}`}
                 >
-                  <div className="font-display text-sm font-semibold text-[#F8FAFC]">
+                  <div className="font-display text-[13px] sm:text-sm font-semibold text-[#F8FAFC]">
                     {sp.name}
                   </div>
-                  <div className="mt-1 font-sans text-xs font-medium text-[#38BDF8]">
+                  <div className="mt-1 font-sans text-[11px] sm:text-xs font-medium text-[#38BDF8]">
                     {sp.tier}
                   </div>
-                  <div className="mt-0.5 font-sans text-xs text-[#7B8090]">{sp.domain}</div>
+                  <div className="mt-0.5 font-sans text-[11px] sm:text-xs text-[#7B8090]">{sp.domain}</div>
                 </div>
               ))}
             </div>
@@ -243,7 +295,13 @@ export const ActFourManifesto: React.FC<ActFourManifestoProps> = ({
         </div>
 
         {/* PANEL 4: NEUMORPHIC ALUMNI LAUNCHPAD & FINALE CTA */}
-        <div className="flex h-full w-[96vw] sm:w-[960px] shrink-0 flex-col justify-center px-6 sm:px-14">
+        <div
+          className={
+            isMobile
+              ? 'flex w-full flex-col justify-center'
+              : 'flex h-full w-[96vw] sm:w-[960px] shrink-0 flex-col justify-center px-6 sm:px-14'
+          }
+        >
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
             {/* Alumni Placement Neumorphic Grid */}
             <div className="lg:col-span-7">
@@ -251,12 +309,12 @@ export const ActFourManifesto: React.FC<ActFourManifestoProps> = ({
                 From Hangar Bench to Global Engineering
               </h3>
 
-              <div className={`mt-5 rounded-2xl p-4 ${NEU_RAISED}`}>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div className={`mt-4 sm:mt-5 rounded-2xl p-3.5 sm:p-4 ${NEU_RAISED}`}>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3">
                   {ALUMNI_LAUNCHPAD.map((al) => (
                     <div
                       key={al.name}
-                      className={`rounded-xl px-4 py-3 flex items-center justify-between gap-2 ${NEU_WELL}`}
+                      className={`rounded-xl px-3.5 sm:px-4 py-2.5 sm:py-3 flex items-center justify-between gap-2 ${NEU_WELL}`}
                     >
                       <div className="min-w-0">
                         <div className="font-sans text-[13px] font-semibold text-[#F8FAFC] truncate">
@@ -266,7 +324,7 @@ export const ActFourManifesto: React.FC<ActFourManifestoProps> = ({
                           {al.role}
                         </div>
                       </div>
-                      <span className="shrink-0 font-sans text-[11px] font-semibold text-[#F59E0B]">
+                      <span className="max-w-[46%] truncate sm:max-w-none shrink-0 font-sans text-[11px] font-semibold text-[#F59E0B] text-right">
                         {al.company}
                       </span>
                     </div>
@@ -280,7 +338,7 @@ export const ActFourManifesto: React.FC<ActFourManifestoProps> = ({
               <div className="flex items-center justify-between">
                 <TaiLogoMark className="h-7 w-auto" isDark />
               </div>
-              <h4 className="mt-5 font-display text-3xl font-semibold tracking-[-0.02em] text-[#F8FAFC]">
+              <h4 className="mt-5 font-display text-2xl sm:text-3xl font-semibold tracking-[-0.02em] text-[#F8FAFC]">
                 Ready to Talk in Machs?
               </h4>
               <p className="mt-2 font-sans text-xs sm:text-sm leading-[1.6] text-[#9CA3AF]">
@@ -317,7 +375,7 @@ export const ActFourManifesto: React.FC<ActFourManifestoProps> = ({
                 </div>
               </div>
 
-              <div className="mt-6 pt-4 border-t border-white/[0.07] flex items-center justify-between font-sans text-xs text-[#7B8090]">
+              <div className="mt-6 pt-4 border-t border-white/[0.07] flex flex-wrap items-center justify-between gap-2 font-sans text-xs text-[#7B8090]">
                 <span>VIT Chennai · Est. 2017</span>
                 <a
                   href="https://www.instagram.com/teamaviatorsinternational/"
@@ -334,7 +392,7 @@ export const ActFourManifesto: React.FC<ActFourManifestoProps> = ({
       </div>
 
       {/* Bottom Horizontal Progress Indicator */}
-      <div className="pointer-events-none fixed bottom-4 inset-x-8 z-20 flex items-center justify-between font-sans text-xs text-[#7B8090]">
+      <div className="pointer-events-none fixed bottom-0 inset-x-0 z-20 flex items-center justify-between px-4 pt-6 pb-[max(0.85rem,env(safe-area-inset-bottom))] bg-gradient-to-t from-[#12141B] via-[#12141B]/90 to-transparent sm:bottom-4 sm:inset-x-8 sm:p-0 sm:bg-none font-sans text-xs text-[#7B8090]">
         <span>VIT Chennai · 2017–2026</span>
         <div className="hidden sm:block h-[2px] w-48 rounded-full bg-white/15 overflow-hidden">
           <div
