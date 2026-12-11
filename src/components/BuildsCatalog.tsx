@@ -129,7 +129,6 @@ export const BuildsCatalog: React.FC = () => {
     <section aria-labelledby="builds-catalog-title" className="w-full">
       <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
         <div>
-          <p className="font-telemetry text-[10px] tracking-[0.18em] text-[#38BDF8]">TAI / HANGAR ARCHIVE</p>
           <h3 id="builds-catalog-title" className="mt-1 font-display text-2xl font-semibold tracking-[-0.02em] text-[#F8FAFC] sm:text-3xl">Builds &amp; Hangar Catalog</h3>
         </div>
         <p className="text-xs text-[#7B8090]">Select an aircraft to inspect its photos and dossier.</p>

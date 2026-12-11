@@ -8,7 +8,6 @@ export const CompetitionLedger: React.FC = () => {
     <section aria-labelledby="competition-ledger-title">
       <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
         <div>
-          <p className="font-telemetry text-[10px] tracking-[0.18em] text-[#38BDF8]">ARCHIVE / 2018—2026</p>
           <h3 id="competition-ledger-title" className="mt-1 font-display text-2xl font-semibold tracking-[-0.02em] text-[#F8FAFC] sm:text-3xl">Awards &amp; Competitive Record</h3>
         </div>
         <span className="rounded-2xl border border-white/[0.08] bg-white/[0.03] px-3 py-1.5 font-telemetry text-[11px] text-[#9CA3AF]">{COMPETITION_RECORD.length} events</span>
