@@ -1,8 +1,11 @@
-import React from 'react';
+import React, { Suspense, lazy } from 'react';
 import { RotateCcw, Trophy } from 'lucide-react';
 import { DRONE_STAGES, DroneStageSpec } from '../data/taiData';
-import { DroneScrollState, TaiDrone3DScene } from './TaiDrone3DScene';
+import type { DroneScrollState } from './TaiDrone3DScene';
 import { DotGrid } from './DotGrid';
+import { SceneErrorBoundary, SceneFallback } from './SceneFallback';
+
+const TaiDrone3DScene = lazy(() => import('./TaiDrone3DScene').then((module) => ({ default: module.TaiDrone3DScene })));
 
 interface ActThreeDroneLabProps {
   scrollProgress: number;
@@ -113,7 +116,11 @@ export const ActThreeDroneLab: React.FC<ActThreeDroneLabProps> = ({
 
       {/* Layer 1: Transparent Full-Screen 3D Studio Canvas */}
       <div className="pointer-events-none absolute inset-0 z-[1]" style={{ background: 'transparent' }}>
-        <TaiDrone3DScene scrollRef={droneScrollRef} />
+        <SceneErrorBoundary fallback={<SceneFallback image="images/builds/drone-1.jpeg" label="Drone" />}>
+          <Suspense fallback={<SceneFallback image="images/builds/drone-1.jpeg" label="Loading drone" />}>
+            <TaiDrone3DScene scrollRef={droneScrollRef} />
+          </Suspense>
+        </SceneErrorBoundary>
       </div>
 
       {/* Subtle vignette */}

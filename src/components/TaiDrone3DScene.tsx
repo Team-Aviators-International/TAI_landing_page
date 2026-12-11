@@ -1,8 +1,9 @@
 import React, { Suspense, useEffect, useMemo, useRef } from 'react';
-import { Canvas, useFrame, useThree } from '@react-three/fiber';
+import { useFrame, useThree } from '@react-three/fiber';
 import { Environment, Lightformer, useGLTF } from '@react-three/drei';
 import * as THREE from 'three';
 import { Scene3DErrorBoundary } from './Scene3DErrorBoundary';
+import { SceneCanvas } from './SceneCanvas';
 import { assetUrl } from '../utils/assetUrl';
 import { useViewportSize } from '../utils/useViewportSize';
 
@@ -925,20 +926,13 @@ export const TaiDrone3DScene: React.FC<{
   const isCompact = width < 768;
 
   return (
-    <Canvas
-      dpr={isCompact ? [1, 1.5] : [1, 2]}
+    <SceneCanvas
+      compact={isCompact}
       camera={{ fov: 38, near: 0.05, far: 100, position: [0, 0.36, 5.25] }}
-      gl={{
-        alpha: true,
-        antialias: true,
-        toneMapping: THREE.ACESFilmicToneMapping,
-        toneMappingExposure: 1.15,
-      }}
-      style={{ width: '100%', height: '100%', background: 'transparent' }}
+      exposure={1.15}
+      fallbackImage="images/builds/drone-1.jpeg"
     >
       <DroneRig scrollRef={scrollRef} />
-    </Canvas>
+    </SceneCanvas>
   );
 };
-
-useGLTF.preload(DRONE_MODEL_URL);

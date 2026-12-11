@@ -1,5 +1,8 @@
-import React from 'react';
-import { TaiLogo3DScene, PortalScrollState } from './TaiLogo3DScene';
+import React, { Suspense, lazy } from 'react';
+import type { PortalScrollState } from './TaiLogo3DScene';
+import { SceneErrorBoundary, SceneFallback } from './SceneFallback';
+
+const TaiLogo3DScene = lazy(() => import('./TaiLogo3DScene').then((module) => ({ default: module.TaiLogo3DScene })));
 
 interface ActTwoPortalProps {
   scrollProgress: number;
@@ -122,7 +125,11 @@ export const ActTwoPortal: React.FC<ActTwoPortalProps> = ({
 
         {/* Always-100vwx100vh 3D Volumetric Clouds + Starlight + TAI Winged-A Logo */}
         <div className="relative z-10 h-full w-full" style={{ opacity: logoFadeIn }}>
-          <TaiLogo3DScene scrollRef={portalScrollRef} />
+          <SceneErrorBoundary fallback={<SceneFallback image="images/tai-logo.png" label="TAI logo" />}>
+            <Suspense fallback={<SceneFallback image="images/tai-logo.png" label="Loading TAI logo" />}>
+              <TaiLogo3DScene scrollRef={portalScrollRef} />
+            </Suspense>
+          </SceneErrorBoundary>
         </div>
 
         {/* Pitch-black #101114 handoff into Act III 3D Drone Lab */}

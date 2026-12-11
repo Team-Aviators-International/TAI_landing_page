@@ -137,9 +137,11 @@ export const CardMedia: React.FC<{
   forceBlueprint?: boolean;
   fitMode?: 'cover-top' | 'contain';
 }> = ({ card, className = 'w-full h-full', forceBlueprint = false, fitMode = 'cover-top' }) => {
-  const [failed, setFailed] = useState(false);
+  const [failedSrc, setFailedSrc] = useState<string | null>(null);
+  const [loadedSrc, setLoadedSrc] = useState<string | null>(null);
+  const loading = loadedSrc !== card.image;
 
-  if (failed || forceBlueprint) {
+  if (failedSrc === card.image || forceBlueprint) {
     return (
       <div className={className}>
         <BlueprintVisual card={card} />
@@ -150,6 +152,7 @@ export const CardMedia: React.FC<{
   if (fitMode === 'contain') {
     return (
       <div className={`relative overflow-hidden bg-[#0B0D12] ${className}`}>
+        {loading && <div className="absolute inset-0"><BlueprintVisual card={card} /></div>}
         {/* Ambient blurred background fill so landscape cinema frame has zero harsh sidebars */}
         <img
           src={card.image}
@@ -160,7 +163,8 @@ export const CardMedia: React.FC<{
         <img
           src={card.image}
           alt={card.title}
-          onError={() => setFailed(true)}
+          onLoad={() => setLoadedSrc(card.image)}
+          onError={() => setFailedSrc(card.image)}
           className="relative z-10 w-full h-full object-contain"
         />
       </div>
@@ -169,12 +173,14 @@ export const CardMedia: React.FC<{
 
   return (
     <div className={`relative overflow-hidden bg-[#131824] ${className}`}>
+      {loading && <div className="absolute inset-0"><BlueprintVisual card={card} /></div>}
       <img
         src={card.image}
         alt={card.title}
         loading="lazy"
-        onError={() => setFailed(true)}
-        className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+        onLoad={() => setLoadedSrc(card.image)}
+        onError={() => setFailedSrc(card.image)}
+        className="relative w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
       />
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[65%] bg-gradient-to-t from-[#12141B]/95 via-[#12141B]/60 to-transparent" />
     </div>

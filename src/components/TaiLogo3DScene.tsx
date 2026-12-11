@@ -1,8 +1,9 @@
 import React, { Suspense, useMemo, useRef } from 'react';
-import { Canvas, useFrame, useThree } from '@react-three/fiber';
+import { useFrame, useThree } from '@react-three/fiber';
 import { Environment, Lightformer, useGLTF } from '@react-three/drei';
 import * as THREE from 'three';
 import { Scene3DErrorBoundary } from './Scene3DErrorBoundary';
+import { SceneCanvas } from './SceneCanvas';
 import { assetUrl } from '../utils/assetUrl';
 import { useViewportSize } from '../utils/useViewportSize';
 
@@ -497,20 +498,13 @@ export const TaiLogo3DScene: React.FC<{
   const isCompact = width < 768;
 
   return (
-    <Canvas
-      dpr={isCompact ? [1, 1.5] : [1, 2]}
+    <SceneCanvas
+      compact={isCompact}
       camera={{ fov: 38, near: 0.05, far: 80, position: [0, 0, 7.2] }}
-      gl={{
-        alpha: true,
-        antialias: true,
-        toneMapping: THREE.ACESFilmicToneMapping,
-        toneMappingExposure: 1.2,
-      }}
-      style={{ width: '100%', height: '100%', background: 'transparent' }}
+      exposure={1.2}
+      fallbackImage="images/tai-logo.png"
     >
       <PortalRig scrollRef={scrollRef} />
-    </Canvas>
+    </SceneCanvas>
   );
 };
-
-useGLTF.preload(LOGO_MODEL_URL);

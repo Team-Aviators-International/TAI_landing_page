@@ -166,6 +166,7 @@ export const DotGrid: React.FC<DotGridProps> = ({
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const refreshRef = useRef<(() => void) | null>(null);
 
   const propsRef = useRef({
     baseColor,
@@ -208,6 +209,11 @@ export const DotGrid: React.FC<DotGridProps> = ({
     opacity,
     intro,
   };
+
+  useEffect(() => {
+    refreshRef.current?.();
+  }, [baseColor, activeColor, shape, dotSize, gap, proximity, strength, bounce, tension,
+    returnDuration, shockRadius, shockStrength, swell, stretch, glow, fade, opacity, intro]);
 
   useEffect(() => {
     const container = containerRef.current;
@@ -317,8 +323,23 @@ export const DotGrid: React.FC<DotGridProps> = ({
       }
     }
 
+    let rafId = 0;
+    let lastTime = 0;
+    let elapsed = 0;
+    let visible = true;
+    let gridDotSize = dotSize;
+    let gridGap = gap;
+
+    const schedule = () => {
+      if (!rafId && visible && !document.hidden) {
+        lastTime = 0;
+        rafId = requestAnimationFrame(tick);
+      }
+    };
     const rebuildGrid = () => {
       const p = propsRef.current;
+      gridDotSize = p.dotSize;
+      gridGap = p.gap;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       width = Math.max(1, container.clientWidth || window.innerWidth);
       height = Math.max(1, container.clientHeight || window.innerHeight);
@@ -373,7 +394,7 @@ export const DotGrid: React.FC<DotGridProps> = ({
 
     rebuildGrid();
 
-    const ro = new ResizeObserver(() => rebuildGrid());
+    const ro = new ResizeObserver(() => { rebuildGrid(); schedule(); });
     ro.observe(container);
 
     const onMouseMove = (e: MouseEvent) => {
@@ -388,6 +409,7 @@ export const DotGrid: React.FC<DotGridProps> = ({
       pointer.x = nx;
       pointer.y = ny;
       pointer.active = nx >= -200 && nx <= rect.width + 200 && ny >= -200 && ny <= rect.height + 200;
+      schedule();
     };
 
     const onClick = (e: MouseEvent) => {
@@ -397,11 +419,13 @@ export const DotGrid: React.FC<DotGridProps> = ({
       const cy = e.clientY - rect.top;
       if (cx >= 0 && cx <= rect.width && cy >= 0 && cy <= rect.height) {
         shocks.push({ x: cx, y: cy, age: 0, maxAge: 0.65 });
+        schedule();
       }
     };
 
     const onWindowBlur = () => {
       pointer.active = false;
+      schedule();
     };
 
     window.addEventListener('mousemove', onMouseMove, { passive: true });
@@ -411,12 +435,9 @@ export const DotGrid: React.FC<DotGridProps> = ({
     // Fallback 2D context if WebGL2 fails
     const ctx2d = !gl || !program ? canvas.getContext('2d') : null;
 
-    let rafId = 0;
-    let lastTime = performance.now();
-    let elapsed = 0;
-
     const tick = (now: number) => {
-      const dt = Math.min(0.033, Math.max(0.004, (now - lastTime) / 1000));
+      rafId = 0;
+      const dt = lastTime ? Math.min(0.033, Math.max(0.004, (now - lastTime) / 1000)) : 1 / 60;
       lastTime = now;
       elapsed += dt;
 
@@ -438,6 +459,7 @@ export const DotGrid: React.FC<DotGridProps> = ({
       pointer.vx *= 0.84;
       pointer.vy *= 0.84;
 
+      let moving = false;
       // Step physics
       for (let r = 0; r < rows; r++) {
         for (let c = 0; c < cols; c++) {
@@ -543,6 +565,9 @@ export const DotGrid: React.FC<DotGridProps> = ({
           const speedEnergy = Math.min(1.0, Math.hypot(vx, vy) * 0.035);
           energy = Math.max(speedEnergy, energy * Math.pow(0.06, dt));
 
+          if (Math.abs(x - homeX[i]) > 0.001 || Math.abs(y - homeY[i]) > 0.001 ||
+              Math.abs(vx) > 0.001 || Math.abs(vy) > 0.001 || energy > 0.00001 ||
+              (p.intro && stateBuf[s2 + 1] < 0.99999)) moving = true;
           motionBuf[m4] = x;
           motionBuf[m4 + 1] = y;
           motionBuf[m4 + 2] = vx;
@@ -601,14 +626,37 @@ export const DotGrid: React.FC<DotGridProps> = ({
         }
       }
 
-      rafId = requestAnimationFrame(tick);
+      if (pointer.active || moving || shocks.length > 0) {
+        rafId = requestAnimationFrame(tick);
+      }
     };
 
-    rafId = requestAnimationFrame(tick);
+    const onVisibility = () => {
+      if (document.hidden || !visible) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      } else {
+        schedule();
+      }
+    };
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      onVisibility();
+    });
+    observer.observe(container);
+    document.addEventListener('visibilitychange', onVisibility);
+    refreshRef.current = () => {
+      if (gridDotSize !== propsRef.current.dotSize || gridGap !== propsRef.current.gap) rebuildGrid();
+      schedule();
+    };
+    schedule();
 
     return () => {
       cancelAnimationFrame(rafId);
+      refreshRef.current = null;
       ro.disconnect();
+      observer.disconnect();
+      document.removeEventListener('visibilitychange', onVisibility);
       window.removeEventListener('mousemove', onMouseMove);
       window.removeEventListener('click', onClick);
       window.removeEventListener('blur', onWindowBlur);

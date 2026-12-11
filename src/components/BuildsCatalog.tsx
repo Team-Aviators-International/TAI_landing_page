@@ -9,6 +9,7 @@ const PhotoView: React.FC<{
   className?: string;
 }> = ({ photo, title, className = '' }) => {
   const [failed, setFailed] = useState(false);
+  const [loadedSrc, setLoadedSrc] = useState<string | null>(null);
   const [visible, setVisible] = useState(false);
   useEffect(() => {
     const frame = requestAnimationFrame(() => setVisible(true));
@@ -23,13 +24,17 @@ const PhotoView: React.FC<{
     );
   }
   return (
-    <img
-      src={photo.src}
-      alt={photo.caption || title}
-      onError={() => setFailed(true)}
-      className={`h-full w-full object-cover ${className}`}
-      style={{ opacity: visible ? 1 : 0, transition: 'opacity 260ms ease' }}
-    />
+    <div className="relative h-full w-full">
+      {loadedSrc !== photo.src && <div className="absolute inset-0 flex items-center justify-center bg-[#151822] text-xs text-[#9CA3AF]" role="status">Loading photo…</div>}
+      <img
+        src={photo.src}
+        alt={photo.caption || title}
+        onLoad={() => setLoadedSrc(photo.src)}
+        onError={() => setFailed(true)}
+        className={`relative h-full w-full object-cover ${className}`}
+        style={{ opacity: visible ? 1 : 0, transition: 'opacity 260ms ease' }}
+      />
+    </div>
   );
 };
 
