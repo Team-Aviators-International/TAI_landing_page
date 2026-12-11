@@ -154,7 +154,7 @@ export const ActOneSection: React.FC<ActOneSectionProps> = ({
         </div>
       </div>
 
-      {/* PART 2: PINNED 8-CARD WHEEL + HANGAR DOOR CLEARANCE */}
+      {/* PART 2: PINNED 9-CARD WHEEL + HANGAR DOOR CLEARANCE */}
       <div
         className="absolute inset-0 z-20 flex flex-col items-center justify-between pt-20 sm:pt-24 pb-8 sm:pb-10 px-4 sm:px-8"
         style={{

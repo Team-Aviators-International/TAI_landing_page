@@ -142,7 +142,7 @@ export function App() {
         onOpenJoin={() => setJoinOpen(true)}
       />
 
-      {/* Act I: Kinetic Hero & Pinned 8-Card Wheel (0% - 30%) */}
+      {/* Act I: Kinetic Hero & Pinned 9-Card Wheel (0% - 30%) */}
       <ActOneSection
         scrollProgress={scrollProgress}
         onSelectCard={setSelectedCard}

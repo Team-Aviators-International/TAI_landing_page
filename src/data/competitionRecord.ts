@@ -11,21 +11,21 @@ export interface CompetitionRecord {
 // Historical entries without a roster in the supplied archive use an empty crew list.
 export const COMPETITION_RECORD: CompetitionRecord[] = [
   {
-    id: 'ddc-12-2026',
-    event: '12th Edition DDC — SAEINDIA',
-    date: 'Oct 24–26, 2026',
+    id: 'ddc-13-2026',
+    event: '13th Edition DDC - SAEINDIA',
+    date: 'Oct 24-26, 2026',
     venue: 'Prathyusha Engineering College',
     category: 'Micro Class Fixed-Wing Aeromodelling',
-    result: '3rd Place in Best Design Excellence Award (AIR 3)',
+    result: 'AIR 3 in Design Excellence',
     crew: ['Debdip Karmakar', 'Syed Mohammed Shahid', 'Joanna Clare', 'V Balasubramanian', 'S Muhammad Rifayi', 'Bravima Billa', 'Akshat', 'Chinmaya Das', 'Parshva', 'Hamdan Kursheed'],
   },
   {
-    id: 'ddc-11-2026',
-    event: '11th Edition DDC — SAEINDIA',
-    date: 'Feb 20–22, 2026',
+    id: 'ddc-12-2026',
+    event: '12th Edition DDC - SAEINDIA',
+    date: 'Feb 20-22, 2026',
     venue: 'KCG Engineering College',
     category: 'Micro Class Fixed-Wing Aeromodelling',
-    result: '3rd Place Overall & 1st Place in Design Excellence',
+    result: 'AIR 3 Overall & AIR 1 in Design Excellence',
     crew: ['R Ebenezer Paul', 'Akshat Ravi Prasad', 'Santhosh Kumar', 'Jay Krishna', 'Vidhyabharan T', 'Som Ramakrishnan', 'Adrija Das', 'Debdip Karmakar', 'Vedant V Sharma', 'Guha Saravanan D K'],
   },
   {
