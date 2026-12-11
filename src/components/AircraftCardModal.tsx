@@ -19,9 +19,11 @@ export const AircraftCardModal: React.FC<AircraftCardModalProps> = ({
   const [renderedCard, setRenderedCard] = useState<AircraftMilestone | null>(card);
   const [isVisible, setIsVisible] = useState(false);
   const [blueprintMode, setBlueprintMode] = useState(false);
+  const [activeImageIndex, setActiveImageIndex] = useState(0);
 
   useEffect(() => {
     setBlueprintMode(false);
+    setActiveImageIndex(0);
   }, [card?.id]);
 
   // Smooth spring mount + reverse exit animation before unmounting
@@ -45,6 +47,15 @@ export const AircraftCardModal: React.FC<AircraftCardModalProps> = ({
     if (!card) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
+      const galleryImages = card.galleryImages?.length ? card.galleryImages : [card.image];
+      if (galleryImages.length > 1 && e.key === 'ArrowRight') {
+        setActiveImageIndex((index) => (index + 1) % galleryImages.length);
+        return;
+      }
+      if (galleryImages.length > 1 && e.key === 'ArrowLeft') {
+        setActiveImageIndex((index) => (index - 1 + galleryImages.length) % galleryImages.length);
+        return;
+      }
       if (e.key === 'ArrowRight') {
         const idx = allCards.findIndex((c) => c.id === card.id);
         onSelectCard(allCards[(idx + 1) % allCards.length]);
@@ -63,6 +74,11 @@ export const AircraftCardModal: React.FC<AircraftCardModalProps> = ({
   const currentIdx = allCards.findIndex((c) => c.id === renderedCard.id);
   const prevCard = allCards[(currentIdx - 1 + allCards.length) % allCards.length];
   const nextCard = allCards[(currentIdx + 1) % allCards.length];
+  const galleryImages = renderedCard.galleryImages?.length
+    ? renderedCard.galleryImages
+    : [renderedCard.image];
+  const displayedImageIndex = activeImageIndex % galleryImages.length;
+  const displayedImage = galleryImages[displayedImageIndex];
 
   return (
     <div
@@ -93,11 +109,35 @@ export const AircraftCardModal: React.FC<AircraftCardModalProps> = ({
         <div className="relative w-full h-[195px] sm:h-[290px] md:h-[320px] shrink-0 p-2.5 sm:p-3 pb-0 bg-[#131620]">
           <div className="relative w-full h-full overflow-hidden rounded-2xl shadow-[inset_4px_4px_12px_#080a0e,inset_-3px_-3px_10px_rgba(36,41,60,0.35)] border border-white/[0.06] bg-[#0B0D12]">
             <CardMedia
-              card={renderedCard}
+              key={displayedImage}
+              card={{ ...renderedCard, image: displayedImage }}
               className="w-full h-full"
               forceBlueprint={blueprintMode}
               fitMode="contain"
             />
+            {galleryImages.length > 1 && (
+              <>
+                <button
+                  type="button"
+                  onClick={() => setActiveImageIndex((displayedImageIndex - 1 + galleryImages.length) % galleryImages.length)}
+                  className="absolute left-3 top-1/2 z-20 -translate-y-1/2 rounded-xl border border-white/15 bg-[#151822]/90 p-2.5 text-white shadow-lg backdrop-blur transition hover:bg-[#1b202e]"
+                  aria-label="Previous competition photo"
+                >
+                  <ChevronLeft className="h-5 w-5" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setActiveImageIndex((displayedImageIndex + 1) % galleryImages.length)}
+                  className="absolute right-3 top-1/2 z-20 -translate-y-1/2 rounded-xl border border-white/15 bg-[#151822]/90 p-2.5 text-white shadow-lg backdrop-blur transition hover:bg-[#1b202e]"
+                  aria-label="Next competition photo"
+                >
+                  <ChevronRight className="h-5 w-5" />
+                </button>
+                <span className="absolute bottom-3.5 left-3.5 z-20 rounded-lg border border-white/10 bg-[#151822]/90 px-2.5 py-1 font-telemetry text-[10px] text-white backdrop-blur">
+                  {displayedImageIndex + 1} / {galleryImages.length}
+                </span>
+              </>
+            )}
             <div className="absolute top-3.5 left-3.5 z-20">
               <span className="font-sans text-xs font-medium px-3 py-1 rounded-lg bg-[#151822]/90 backdrop-blur-md border border-white/10 shadow-[4px_4px_10px_rgba(0,0,0,0.5)] text-[#F5F5F7]">
                 <span className="font-telemetry">{renderedCard.index}</span> · {renderedCard.year}

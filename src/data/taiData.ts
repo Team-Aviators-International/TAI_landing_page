@@ -13,6 +13,7 @@ export interface AircraftMilestone {
   venue: string;
   division: DivisionId;
   image: string;
+  galleryImages?: string[];
   blueprintCode: string;
   silhouette: 'hexacopter' | 'microclass' | 'tailsitter' | 'evtol' | 'cfdwing' | 'fpv' | 'quad' | 'dronetrix';
   accent: string;
@@ -143,6 +144,10 @@ export const MILESTONE_CARDS: AircraftMilestone[] = [
     venue: 'KCG Engineering College - Microclass',
     division: 'Aerodynamics',
     image: assetUrl('images/builds/Plane-3b.jpeg'),
+    galleryImages: [
+      assetUrl('images/builds/Plane-3b.jpeg'),
+      assetUrl('images/builds/saeddc-12-team.png'),
+    ],
     blueprintCode: 'TAI-SAE26-MC12',
     silhouette: 'microclass',
     accent: '#38BDF8',

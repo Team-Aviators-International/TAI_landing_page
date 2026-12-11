@@ -10,7 +10,6 @@ export const CompetitionLedger: React.FC = () => {
         <div>
           <h3 id="competition-ledger-title" className="mt-1 font-display text-2xl font-semibold tracking-[-0.02em] text-[#F8FAFC] sm:text-3xl">Awards &amp; Competitive Record</h3>
         </div>
-        <span className="rounded-2xl border border-white/[0.08] bg-white/[0.03] px-3 py-1.5 font-telemetry text-[11px] text-[#9CA3AF]">{COMPETITION_RECORD.length} events</span>
       </div>
 
       <div className="custom-scrollbar grid max-h-[calc(100dvh_-_230px)] grid-cols-1 gap-3 overflow-y-auto pr-1 sm:grid-cols-2">
