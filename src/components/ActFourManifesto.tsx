@@ -1,13 +1,11 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ArrowUpRight, Award, ArrowUp, Sparkles } from 'lucide-react';
-import {
-  ACHIEVEMENT_BADGES,
-  ALUMNI_LAUNCHPAD,
-  SPONSORS,
-} from '../data/taiData';
+import { ArrowUpRight, ArrowUp, Instagram, Linkedin, Github } from 'lucide-react';
+import { ALUMNI_LAUNCHPAD, SPONSORS } from '../data/taiData';
 import { TaiLogoMark } from './TaiLogoSvg';
 import { DotGrid } from './DotGrid';
 import { useViewportSize } from '../utils/useViewportSize';
+import { CompetitionLedger } from './CompetitionLedger';
+import { BuildsCatalog } from './BuildsCatalog';
 
 interface ActFourManifestoProps {
   scrollProgress: number;
@@ -63,6 +61,20 @@ const NEU_RAISED =
 const NEU_WELL =
   'bg-[#11131b] shadow-[inset_5px_5px_12px_#080a0e,inset_-4px_-4px_10px_rgba(36,41,60,0.38)] border border-white/[0.03]';
 
+const SocialLinks: React.FC = () => (
+    <nav aria-label="TAI social links" className="flex items-center justify-center gap-3">
+      <a href="https://www.instagram.com/teamaviatorsinternational/" target="_blank" rel="noreferrer" aria-label="Instagram" className="rounded-2xl border border-white/[0.08] bg-white/[0.035] p-4 text-[#9CA3AF] transition hover:border-[#E879F9]/40 hover:bg-[#E879F9]/10 hover:text-white hover:shadow-[0_0_22px_rgba(232,121,249,0.2)]">
+        <Instagram className="h-5 w-5" />
+      </a>
+      <a href="https://www.linkedin.com/company/team-aviators-international/home/" target="_blank" rel="noreferrer" aria-label="LinkedIn" className="rounded-2xl border border-white/[0.08] bg-white/[0.035] p-4 text-[#9CA3AF] transition hover:border-[#38BDF8]/40 hover:bg-[#38BDF8]/10 hover:text-white hover:shadow-[0_0_22px_rgba(56,189,248,0.2)]">
+        <Linkedin className="h-5 w-5" />
+      </a>
+      <a href="https://github.com/Team-Aviators-International" target="_blank" rel="noreferrer" aria-label="GitHub" className="rounded-2xl border border-white/[0.08] bg-white/[0.035] p-4 text-[#9CA3AF] transition hover:border-white/30 hover:bg-white/10 hover:text-white hover:shadow-[0_0_22px_rgba(255,255,255,0.14)]">
+        <Github className="h-5 w-5" />
+      </a>
+    </nav>
+);
+
 export const ActFourManifesto: React.FC<ActFourManifestoProps> = ({
   scrollProgress,
   onNavigate,
@@ -103,7 +115,8 @@ export const ActFourManifesto: React.FC<ActFourManifestoProps> = ({
   const wordSweep = clamp01((scrollProgress - 0.765) / 0.055);
   const horizT = clamp01((scrollProgress - 0.825) / 0.175);
 
-  const trackWidth = Math.max(viewportWidth * 3.2, 3450);
+  // Match the combined desktop panel widths so the final panel reaches the end of the track.
+  const trackWidth = viewportWidth * 2.8 + 2860;
   const maxTranslate = Math.max(0, trackWidth - viewportWidth);
   const translateX = -horizT * maxTranslate;
   const translateY = -horizT * mobileMaxTranslateY;
@@ -201,7 +214,7 @@ export const ActFourManifesto: React.FC<ActFourManifestoProps> = ({
           </div>
         </div>
 
-        {/* PANEL 2: POPPING NEUMORPHIC ACHIEVEMENT BOXES */}
+        {/* PANEL 2: DEDUPLICATED COMPETITION RECORD AND CREW ROSTERS */}
         <div
           className={
             isMobile
@@ -209,56 +222,21 @@ export const ActFourManifesto: React.FC<ActFourManifestoProps> = ({
               : 'flex h-full w-[94vw] sm:w-[900px] shrink-0 flex-col justify-center px-6 sm:px-14'
           }
         >
-          <h3 className="font-display text-2xl sm:text-4xl font-semibold tracking-[-0.02em] text-[#F8FAFC]">
-            National Podiums &amp; Design Honors
-          </h3>
-
-          <div className="mt-5 sm:mt-7 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-5">
-            {ACHIEVEMENT_BADGES.map((badge, idx) => {
-              const popThreshold = isMobile ? 0.02 + idx * 0.025 : 0.06 + idx * 0.042;
-              const popped = horizT >= popThreshold;
-              const accentText =
-                badge.accent === 'gold'
-                  ? 'text-[#F59E0B]'
-                  : badge.accent === 'cyan'
-                  ? 'text-[#38BDF8]'
-                  : 'text-[#E2E8F0]';
-
-              return (
-                <div
-                  key={badge.id}
-                  style={{
-                    transform: popped
-                      ? 'perspective(900px) translateY(0px) scale(1) rotateX(0deg)'
-                      : 'perspective(900px) translateY(28px) scale(0.88) rotateX(10deg)',
-                    opacity: popped ? 1 : 0.2,
-                    transition:
-                      'transform 650ms cubic-bezier(0.22, 1.35, 0.36, 1), opacity 450ms ease, box-shadow 250ms ease',
-                  }}
-                  className={`group rounded-2xl p-5 hover:-translate-y-1 ${NEU_RAISED}`}
-                >
-                  <div className="flex items-center justify-between">
-                    <span className={`font-sans text-xs font-semibold ${accentText}`}>
-                      {badge.rank}
-                    </span>
-                    <Award className={`w-4 h-4 ${accentText}`} />
-                  </div>
-                  <div className="mt-3 font-display text-base font-semibold text-[#F8FAFC] leading-snug">
-                    {badge.event}
-                  </div>
-                  <div className="mt-1.5 font-sans text-xs leading-relaxed text-[#9CA3AF]">
-                    {badge.detail}
-                  </div>
-                  <div className="mt-3 pt-2.5 border-t border-white/[0.06] font-sans text-xs font-medium text-[#7B8090]">
-                    {badge.year}
-                  </div>
-                </div>
-              );
-            })}
-          </div>
+          <CompetitionLedger />
         </div>
 
-        {/* PANEL 3: NEUMORPHIC SPONSORS & TECHNICAL PARTNERS */}
+        {/* PANEL 3: BUILDS & HANGAR PHOTO CATALOG */}
+        <div
+          className={
+            isMobile
+              ? 'flex w-full flex-col justify-center'
+              : 'flex h-full w-[94vw] shrink-0 flex-col justify-center px-6 sm:px-14'
+          }
+        >
+          <BuildsCatalog />
+        </div>
+
+        {/* PANEL 4: NEUMORPHIC SPONSORS & TECHNICAL PARTNERS */}
         <div
           className={
             isMobile
@@ -294,17 +272,18 @@ export const ActFourManifesto: React.FC<ActFourManifestoProps> = ({
           </div>
         </div>
 
-        {/* PANEL 4: NEUMORPHIC ALUMNI LAUNCHPAD & FINALE CTA */}
+        {/* PANEL 5: NEUMORPHIC ALUMNI LAUNCHPAD & FINALE CTA */}
         <div
           className={
             isMobile
               ? 'flex w-full flex-col justify-center'
-              : 'flex h-full w-[96vw] sm:w-[960px] shrink-0 flex-col justify-center px-6 sm:px-14'
+              : 'flex h-full w-[96vw] sm:w-[1180px] shrink-0 flex-col justify-center px-6 sm:px-14'
           }
         >
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
+          <div className="relative">
+          <div className="grid max-w-[880px] grid-cols-1 gap-7 items-center md:grid-cols-12">
             {/* Alumni Placement Neumorphic Grid */}
-            <div className="lg:col-span-7">
+            <div className="md:col-span-7">
               <h3 className="font-display text-2xl sm:text-3xl font-semibold tracking-[-0.02em] text-[#F8FAFC]">
                 From Hangar Bench to Global Engineering
               </h3>
@@ -334,7 +313,7 @@ export const ActFourManifesto: React.FC<ActFourManifestoProps> = ({
             </div>
 
             {/* Finale Neumorphic Launchpad Card */}
-            <div className={`lg:col-span-5 rounded-3xl p-6 sm:p-8 ${NEU_RAISED}`}>
+            <div className={`md:col-span-5 rounded-3xl p-6 sm:p-8 ${NEU_RAISED}`}>
               <div className="flex items-center justify-between">
                 <TaiLogoMark className="h-7 w-auto" isDark />
               </div>
@@ -355,38 +334,22 @@ export const ActFourManifesto: React.FC<ActFourManifestoProps> = ({
                   <span>Join Crew</span>
                   <ArrowUpRight className="w-4 h-4" />
                 </button>
-                <div className="grid grid-cols-2 gap-3">
-                  <button
-                    type="button"
-                    onClick={() => onNavigate(0.49)}
-                    className={`inline-flex items-center justify-center gap-1.5 rounded-xl px-3 py-2.5 text-xs font-medium text-[#F5F5F7] transition hover:brightness-125 ${NEU_WELL}`}
-                  >
-                    <Sparkles className="w-3.5 h-3.5 text-[#38BDF8]" />
-                    <span>3D Drone Lab</span>
-                  </button>
+                <div className="flex justify-center">
                   <button
                     type="button"
                     onClick={() => onNavigate(0)}
-                    className={`inline-flex items-center justify-center gap-1.5 rounded-xl px-3 py-2.5 text-xs font-medium text-[#F5F5F7] transition hover:brightness-125 ${NEU_WELL}`}
+                    className={`inline-flex w-full max-w-[220px] items-center justify-center gap-1.5 rounded-xl px-3 py-2.5 text-xs font-medium text-[#F5F5F7] transition hover:brightness-125 ${NEU_WELL}`}
                   >
                     <ArrowUp className="w-3.5 h-3.5" />
                     <span>Back to Top</span>
                   </button>
                 </div>
+                <SocialLinks />
               </div>
 
-              <div className="mt-6 pt-4 border-t border-white/[0.07] flex flex-wrap items-center justify-between gap-2 font-sans text-xs text-[#7B8090]">
-                <span>VIT Chennai · Est. 2017</span>
-                <a
-                  href="https://www.instagram.com/teamaviatorsinternational/"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="font-medium text-[#38BDF8] hover:underline"
-                >
-                  @teamaviatorsinternational
-                </a>
-              </div>
+
             </div>
+          </div>
           </div>
         </div>
       </div>

@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { animate, stagger, spring } from 'animejs';
-import { ArrowDown, ArrowUpRight, Sparkles } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { AircraftMilestone, MILESTONE_CARDS } from '../data/taiData';
 import { BalsaGliderSvg } from './PixelAeroIcons';
 import { CardMedia } from './BlueprintArtwork';
@@ -9,7 +9,6 @@ import { useViewportSize } from '../utils/useViewportSize';
 interface ActOneSectionProps {
   scrollProgress: number;
   onSelectCard: (card: AircraftMilestone) => void;
-  onNavigate: (targetProgress: number) => void;
 }
 
 const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
@@ -22,7 +21,6 @@ const smoothstep = (edge0: number, edge1: number, x: number) => {
 export const ActOneSection: React.FC<ActOneSectionProps> = ({
   scrollProgress,
   onSelectCard,
-  onNavigate,
 }) => {
   const heroContainerRef = useRef<HTMLDivElement>(null);
   const [hoveredCardId, setHoveredCardId] = useState<string | null>(null);
@@ -148,27 +146,6 @@ export const ActOneSection: React.FC<ActOneSectionProps> = ({
           VIT Chennai’s first aeromodelling &amp; aerial-robotics team. Designing,
           fabricating, and flying autonomous UAVs and competition aircraft since 2017.
         </p>
-
-        {/* Soft Rounded Action Buttons */}
-        <div className="tai-hero-sub mt-7 sm:mt-9 flex max-sm:w-full max-sm:max-w-xs flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-center gap-3 sm:gap-3.5">
-          <button
-            type="button"
-            onClick={() => onNavigate(0.22)}
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#1F2430] px-5 py-3 sm:px-6 sm:py-3.5 text-sm font-semibold text-[#F1ECEA] shadow-lg shadow-[#1F2430]/15 transition hover:bg-[#11151E]"
-          >
-            <span>Explore Fleet &amp; Podiums</span>
-            <ArrowDown className="h-4 w-4" />
-          </button>
-          <button
-            type="button"
-            onClick={() => onNavigate(0.485)}
-            className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#1F2430]/[0.18] bg-white/80 px-5 py-3 sm:px-6 sm:py-3.5 text-sm font-semibold text-[#1F2430] backdrop-blur-sm transition hover:bg-white"
-          >
-            <Sparkles className="h-4 w-4 text-[#0284C7]" />
-            <span>Enter 3D Drone Lab</span>
-            <ArrowUpRight className="h-4 w-4" />
-          </button>
-        </div>
 
         {/* Bottom Scroll Cue */}
         <div className="tai-hero-sub absolute max-sm:bottom-[max(1.75rem,calc(env(safe-area-inset-bottom)+1.25rem))] sm:bottom-7 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1.5 text-xs font-medium text-[#7C757A]">

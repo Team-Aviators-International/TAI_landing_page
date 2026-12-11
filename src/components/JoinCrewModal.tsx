@@ -23,6 +23,7 @@ export const JoinCrewModal: React.FC<JoinCrewModalProps> = ({ open, onClose }) =
   const [regNo, setRegNo] = useState('');
   const [note, setNote] = useState('');
   const [submitted, setSubmitted] = useState(false);
+  const [mailDraft, setMailDraft] = useState('');
 
   useEffect(() => {
     if (open) {
@@ -60,11 +61,29 @@ export const JoinCrewModal: React.FC<JoinCrewModalProps> = ({ open, onClose }) =
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    const body = [
+      'New Team Aviators International crew interest',
+      '',
+      `Full Name: ${name}`,
+      `VIT Chennai Registration Number: ${regNo}`,
+      `Interested Division: ${selectedDiv}`,
+      `Build or Flight Experience: ${note.trim() || 'Not provided'}`,
+    ].join('\n');
+    const draft = new URL('https://mail.google.com/mail/');
+    draft.searchParams.set('view', 'cm');
+    draft.searchParams.set('fs', '1');
+    draft.searchParams.set('to', 'teamaviatorsinternational@gmail.com');
+    draft.searchParams.set('su', `TAI Crew Interest — ${name}`);
+    draft.searchParams.set('body', body);
+    const draftUrl = draft.toString();
+    setMailDraft(draftUrl);
     setSubmitted(true);
+    window.open(draftUrl, '_blank', 'noopener,noreferrer');
   };
 
   const handleReset = () => {
     setSubmitted(false);
+    setMailDraft('');
     setName('');
     setRegNo('');
     setNote('');
@@ -166,24 +185,19 @@ export const JoinCrewModal: React.FC<JoinCrewModalProps> = ({ open, onClose }) =
             <div className={`mt-6 rounded-2xl p-6 text-center ${NEU_RAISED}`}>
               <CheckCircle2 className="w-8 h-8 text-[#E5A93C] mx-auto" />
               <h4 className="mt-3 font-display text-lg font-semibold text-white">
-                Preflight Dossier Logged — {selectedDiv}
+                Email Draft Ready — {selectedDiv}
               </h4>
               <p className="mt-1.5 font-sans text-xs leading-relaxed text-[#D1D5DB] max-w-md mx-auto">
-                Watch{' '}
-                <span className="font-semibold text-[#E5A93C]">
-                  @teamaviatorsinternational
-                </span>{' '}
-                for VIT Chennai slot announcements (AB1 / AB2 Hangar interviews) and SAE
-                workshop dates.
+                Gmail compose should open with your details addressed to{' '}
+                <span className="font-semibold text-[#E5A93C]">teamaviatorsinternational@gmail.com</span>.
+                Send the draft there to complete your submission.
               </p>
               <div className="mt-5 flex flex-wrap justify-center gap-3">
                 <a
-                  href="https://www.instagram.com/teamaviatorsinternational/"
-                  target="_blank"
-                  rel="noreferrer"
+                  href={mailDraft}
                   className="inline-flex items-center gap-1.5 rounded-xl bg-[#F1ECEA] text-[#131620] px-4 py-2.5 text-xs font-semibold shadow-[6px_6px_14px_#080a0e,-4px_-4px_12px_rgba(38,44,64,0.42)] hover:bg-white transition"
                 >
-                  <span>Open Instagram Feed</span>
+                  <span>Open Gmail Draft</span>
                   <ArrowUpRight className="w-3.5 h-3.5" />
                 </a>
                 <button
@@ -251,8 +265,7 @@ export const JoinCrewModal: React.FC<JoinCrewModalProps> = ({ open, onClose }) =
                   type="submit"
                   className="inline-flex items-center gap-2 rounded-xl bg-[#F1ECEA] text-[#131620] px-5 py-2.5 text-xs font-semibold shadow-[6px_6px_14px_#080a0e,-4px_-4px_12px_rgba(38,44,64,0.42)] hover:bg-white transition"
                 >
-                  <span>Submit Preflight Brief</span>
-                  <ArrowUpRight className="w-4 h-4" />
+                  <span>Submit</span>
                 </button>
               </div>
             </form>

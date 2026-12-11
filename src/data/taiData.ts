@@ -38,15 +38,6 @@ export interface DroneStageSpec {
   grid?: { label: string; value: string }[];
 }
 
-export interface AchievementBadge {
-  id: string;
-  rank: string;
-  event: string;
-  year: string;
-  detail: string;
-  accent: 'gold' | 'cyan' | 'silver';
-}
-
 export interface SponsorItem {
   name: string;
   tier: string;
@@ -364,57 +355,6 @@ export const DRONE_STAGES: DroneStageSpec[] = [
     badge: 'Flight Readiness Check',
     title: 'All Together. Ready for Takeoff.',
     subtitle: 'All subsystems locked, telemetry calibrated, and flight stack armed for mission departure.',
-  },
-];
-
-export const ACHIEVEMENT_BADGES: AchievementBadge[] = [
-  {
-    id: 'air3',
-    rank: 'AIR 3',
-    event: 'SAE DDC Microclass Overall & 3rd Design Excellence',
-    year: 'Oct 2026',
-    detail: 'Top 3 out of 64 national engineering teams',
-    accent: 'gold',
-  },
-  {
-    id: 'tata',
-    rank: '1st Place',
-    event: 'TATA UAV Challenge · IIT Bombay (OREL)',
-    year: 'Mar 2018',
-    detail: '20 kg autonomous hexacopter · 65+ teams defeated',
-    accent: 'gold',
-  },
-  {
-    id: 'cfd',
-    rank: '1st Aero',
-    event: "SAE DDC'24 Best Aerodynamics & CFD Analysis",
-    year: 'Sep 2024',
-    detail: '1st among 52 competing university teams',
-    accent: 'cyan',
-  },
-  {
-    id: 'robozar',
-    rank: '1st Place',
-    event: "Robozar DRONE+ · SLIET techFEST'21",
-    year: 'Sep 2021',
-    detail: 'National autonomous multirotor champions',
-    accent: 'gold',
-  },
-  {
-    id: 'gkn',
-    rank: 'Runner-Up',
-    event: 'GKN Aerospace Sustainable Aviation Hackathon',
-    year: 'Dec 2023',
-    detail: 'Modular tilt-rotor e-VTOL with motor-out recovery',
-    accent: 'cyan',
-  },
-  {
-    id: 'saeiss',
-    rank: '3rd Innovation',
-    event: 'SAEISS Aero Design · Best Innovation (Micro)',
-    year: 'Jul 2019',
-    detail: '4th Place IIST Dronetrix Nov 2025',
-    accent: 'silver',
   },
 ];
 

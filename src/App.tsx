@@ -146,7 +146,6 @@ export function App() {
       <ActOneSection
         scrollProgress={scrollProgress}
         onSelectCard={setSelectedCard}
-        onNavigate={(p) => scrollToProgress(p, true)}
       />
 
       {/* Act II: Center-Expanding Sky Portal & 3D Winged-A Zoom (30% - 45%) */}
