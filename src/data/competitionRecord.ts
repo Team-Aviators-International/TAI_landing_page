@@ -12,7 +12,7 @@ export interface CompetitionRecord {
 export const COMPETITION_RECORD: CompetitionRecord[] = [
   {
     id: 'ddc-13-2026',
-    event: '13th Edition DDC - SAEINDIA',
+    event: '12th Edition DDC - SAEINDIA',
     date: 'Oct 24-26, 2026',
     venue: 'Prathyusha Engineering College',
     category: 'Micro Class Fixed-Wing Aeromodelling',
@@ -21,7 +21,7 @@ export const COMPETITION_RECORD: CompetitionRecord[] = [
   },
   {
     id: 'ddc-12-2026',
-    event: '12th Edition DDC - SAEINDIA',
+    event: '11th Edition DDC - SAEINDIA',
     date: 'Feb 20-22, 2026',
     venue: 'KCG Engineering College',
     category: 'Micro Class Fixed-Wing Aeromodelling',
